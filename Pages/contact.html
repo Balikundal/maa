@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - MAAC Chandigarh | Best Animation & VFX Institute</title>
+    <meta name="description"
+        content="Get in touch with MAAC Chandigarh for admissions, course details, and career counseling. Call us at +91 93577 94577 or visit our Sector 34A & 17 campuses.">
+
+    <!-- Header CSS -->
+    <link rel="stylesheet" href="../Header/header.css">
+    <!-- Hero CSS for Dark Theme Variables -->
+    <link rel="stylesheet" href="hero.css">
+
+    <style>
+        /* Reusing variables from hero.css */
+        :root {
+            --bg-body-contact: var(--bg-darker);
+            --bg-card-contact: var(--bg-card);
+            --text-heading-contact: var(--text-light);
+            --text-body-contact: var(--text-gray);
+            --primary-contact: var(--primary-color);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-body-contact);
+            color: var(--text-body-contact);
+            margin: 0;
+            padding-top: 80px;
+            /* Header height */
+        }
+
+        /* Hero Section */
+        .contact-hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('../media/Images/c1-BheE6MYf.jpeg');
+            /* Using existing image */
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .contact-hero h1 {
+            font-size: 3.5rem;
+            color: var(--text-heading-contact);
+            margin-bottom: 15px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .contact-hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Contact Grid */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Contact Info Column */
+        .contact-info-col h2 {
+            font-size: 2rem;
+            color: var(--text-heading-contact);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .contact-info-col h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary-contact);
+        }
+
+        .info-card {
+            background: var(--bg-card-contact);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-contact);
+        }
+
+        .info-icon {
+            font-size: 1.5rem;
+            color: var(--primary-contact);
+            margin-right: 20px;
+            background: rgba(43, 132, 199, 0.1);
+            padding: 15px;
+            border-radius: 50%;
+        }
+
+        .info-content h3 {
+            margin: 0 0 10px;
+            color: var(--text-heading-contact);
+            font-size: 1.2rem;
+        }
+
+        .info-content p,
+        .info-content a {
+            margin: 0;
+            color: var(--text-body-contact);
+            font-size: 1rem;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .info-content a:hover {
+            color: var(--primary-contact);
+        }
+
+        /* Contact Form Column */
+        .contact-form-wrapper {
+            background: var(--bg-card-contact);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            color: var(--text-heading-contact);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-heading-contact);
+            font-size: 1rem;
+            box-sizing: border-box;
+            /* Fix padding issue */
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-contact);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Select styling fix */
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23cccccc%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px top 50%;
+            background-size: 12px auto;
+        }
+
+        select.form-control option {
+            background-color: var(--bg-card-contact);
+            /* Dark background for dropdown */
+            color: var(--text-heading-contact);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary-contact), #1a5c8a);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(43, 132, 199, 0.4);
+        }
+
+        /* Map Section */
+        .map-section {
+            margin-top: 60px;
+        }
+
+        .map-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .map-header h2 {
+            font-size: 2.5rem;
+            color: var(--text-heading-contact);
+            margin-bottom: 10px;
+        }
+
+        .map-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .map-card {
+            background: var(--bg-card-contact);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .map-frame {
+            height: 250px;
+            width: 100%;
+            background: #2a2a2a;
+        }
+
+        .map-frame iframe {
+            border: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .map-details {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .map-details h3 {
+            color: var(--text-heading-contact);
+            margin-bottom: 5px;
+        }
+
+        .map-details p {
+            color: var(--text-body-contact);
+            margin-bottom: 15px;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 1px solid var(--primary-contact);
+            color: var(--primary-contact);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-contact);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <h1>Contact Us</h1>
+        <p>Have questions about our courses or admissions? We'd love to hear from you. Reach out to our expert
+            counselors today.</p>
+    </section>
+
+    <div class="container">
+        <div class="contact-grid">
+            <!-- Left Column: Info -->
+            <div class="contact-info-col">
+                <h2>Get In Touch</h2>
+
+                <!-- Phone -->
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Phone</h3>
+                        <p><a href="tel:+919357794577">+91 93577 94577</a></p>
+                        <p>Monday - Saturday, 9am - 6pm</p>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Email</h3>
+                        <p><a href="mailto:chandigarh@maacmail.com">chandigarh@maacmail.com</a></p>
+                        <p>For general inquiries & admissions</p>
+                    </div>
+                </div>
+
+                <!-- Main Campuses -->
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h3>Our Campuses</h3>
+                        <p><strong>Sector 34A:</strong> SCO 364-365-366, 4th Floor</p>
+                        <p><strong>Sector 17:</strong> SCO 64-65, 3rd Floor</p>
+                        <p><strong>Mohali:</strong> SCF 28, Phase 7</p>
+                        <p>Chandigarh & Mohali, India</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Form -->
+            <div class="maac-lead-form"></div>
+        </div>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="map-header">
+                <h2>Visit Our Campuses</h2>
+                <p>Located conveniently in the heart of Chandigarh</p>
+            </div>
+
+            <div class="map-cards">
+                <!-- Sector 34 Map -->
+                <div class="map-card">
+                    <div class="map-frame">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3430.566861502477!2d76.76806631513076!3d30.71842998164319!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fed1b3b18c639%3A0xc3b5e4c02967664!2sMAAC%20Chandigarh!5e0!3m2!1sen!2sin!4v1620202020202!5m2!1sen!2sin"
+                            allowfullscreen="" loading="lazy" title="MAAC Sector 34A Campus Map"
+                            referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
+                    </div>
+                    <div class="map-details">
+                        <h3>Sector 34A Campus</h3>
+                        <p>SCO 364-365-366, 4th Floor</p>
+                        <a href="https://maps.app.goo.gl/Q7M8jE8wUu5FbvR38" target="_blank" rel="noopener noreferrer"
+                            class="btn-outline">Open in
+                            Google Maps</a>
+                    </div>
+                </div>
+
+                <!-- Sector 17 Map -->
+                <div class="map-card">
+                    <div class="map-frame">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3430.054593882776!2d76.7794173151311!3d30.73273498163777!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390fed0b0b0b0b0b%3A0x0!2sMAAC%20Sector%2017!5e0!3m2!1sen!2sin!4v1620202020202!5m2!1sen!2sin"
+                            allowfullscreen="" loading="lazy" title="MAAC Sector 17 Map"
+                            referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
+                    </div>
+                    <div class="map-details">
+                        <h3>Sector 17 Campus</h3>
+                        <p>SCO 64-65, 3rd Floor</p>
+                        <a href="https://maps.app.goo.gl/btAJiNQn5TLyEoVQ6" target="_blank" rel="noopener noreferrer"
+                            class="btn-outline">Open in
+                            Google Maps</a>
+                    </div>
+                </div>
+
+                <!-- Mohali Map -->
+                <div class="map-card">
+                    <div class="map-frame">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3430.566861502477!2d76.76806631513076!3d30.71842998164319!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sMAAC%20Mohali!5e0!3m2!1sen!2sin!4v1620202020202!5m2!1sen!2sin"
+                            allowfullscreen="" loading="lazy" title="MAAC Mohali Map"
+                            referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
+                    </div>
+                    <div class="map-details">
+                        <h3>Mohali Campus</h3>
+                        <p>SCF 28, Phase 7</p>
+                        <a href="https://www.google.com/maps/search/MAAC+Mohali" target="_blank"
+                            rel="noopener noreferrer" class="btn-outline">Open in
+                            Google Maps</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../Header/load-header.js"></script>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script> -->
+    <script src="../Footer/load-footer.js"></script>
+    <script src="load-form.js"></script>
+</body>
+
+</html>

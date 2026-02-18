@@ -1,0 +1,7 @@
+/* ============================================
+   MAAC Chandigarh - CSS ALIAS
+   This file is now redirected to assets/css/layout.css
+   to consolidate Header and Footer styles.
+   ============================================ */
+
+@import url('../assets/css/layout.css');

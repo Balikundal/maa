@@ -1,0 +1,17 @@
+<svg width="200" height="60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Transparent background for dark mode -->
+  
+  <!-- Film reel icon -->
+  <circle cx="25" cy="30" r="18" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="25" cy="30" r="12" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="25" cy="20" r="2" fill="#ff6b35"/>
+  <circle cx="25" cy="40" r="2" fill="#ff6b35"/>
+  <circle cx="17" cy="30" r="2" fill="#ff6b35"/>
+  <circle cx="33" cy="30" r="2" fill="#ff6b35"/>
+  
+  <!-- MAAC Text -->
+  <text x="50" y="28" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ffffff">MAAC</text>
+  
+  <!-- Chandigarh Text -->
+  <text x="50" y="45" font-family="Arial, sans-serif" font-size="12" font-weight="600" fill="#ff6b35">CHANDIGARH</text>
+</svg>

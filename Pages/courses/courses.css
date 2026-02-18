@@ -1,0 +1,933 @@
+/* ============================================
+   MAAC Chandigarh - Courses Page Styles
+   ============================================ */
+
+@import url('../../assets/css/globals.css');
+
+/* ===== Page Header / Hero ===== */
+.courses-hero {
+    padding: 120px 0 60px;
+    background: linear-gradient(to bottom, #161616, var(--bg-dark));
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.courses-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 140%;
+    height: 140%;
+    background: radial-gradient(circle, rgba(43, 132, 199, 0.05) 0%, transparent 70%);
+    z-index: 0;
+}
+
+.breadcrumb {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    list-style: none;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+}
+
+.breadcrumb a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.breadcrumb a:hover {
+    color: var(--primary-color);
+}
+
+.breadcrumb .active {
+    color: var(--primary-color);
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 800px;
+    margin: 0 auto 40px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Course Grid ===== */
+.course-section {
+    padding: 80px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ===== Course Grid & Cards ===== */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.course-card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    /* Square Shape */
+    min-height: 400px;
+    background: var(--bg-card);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    transition: var(--transition);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.course-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    border-color: var(--primary-color);
+}
+
+.course-img-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Full Cover */
+    z-index: 0;
+}
+
+.course-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.course-card:hover .course-img-box img {
+    transform: scale(1.1);
+}
+
+.course-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.3);
+    /* Slight tint default */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 10%, transparent 60%);
+    /* Readable title */
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* Title at bottom by default */
+    align-items: center;
+    /* Center text */
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.course-card:hover .course-content {
+    background: rgba(10, 10, 10, 0.92);
+    /* Dark overlay on hover */
+    justify-content: center;
+    /* Center content on hover */
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+.course-tag {
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: 0.3s;
+}
+
+.course-card:hover .course-tag {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.course-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transition: 0.3s;
+}
+
+.course-card:hover h3 {
+    margin-bottom: 15px;
+    font-size: 2rem;
+    text-shadow: none;
+}
+
+.course-card p {
+    color: var(--text-gray);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0;
+    /* Hidden by default */
+    max-height: 0;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.course-card:hover p {
+    opacity: 1;
+    max-height: 100px;
+    /* Reveal text */
+}
+
+.roles-list {
+    list-style: none;
+    margin-bottom: 0;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: 0.4s;
+    width: 100%;
+}
+
+.course-card:hover .roles-list {
+    opacity: 1;
+    max-height: 150px;
+    /* Reveal roles */
+    margin-bottom: 20px;
+}
+
+.roles-list label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.roles-list ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.roles-list li {
+    font-size: 0.75rem;
+    background: rgba(43, 132, 199, 0.2);
+    /* Tinted bg for roles */
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: #ddeeff;
+    border: 1px solid rgba(43, 132, 199, 0.3);
+}
+
+/* ===== New Button Style for Card Link ===== */
+.btn-card-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.4s;
+    transition-delay: 0.2s;
+}
+
+.course-card:hover .btn-card-link {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.btn-card-link:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-details {
+    display: inline-block;
+    padding: 10px 30px;
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    text-align: center;
+    transition: var(--transition);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.course-card:hover .btn-details {
+    opacity: 1;
+    transform: translateY(0);
+    background: var(--primary-color);
+}
+
+/* ===== E-Brochure Section ===== */
+.brochure-section {
+    padding: 60px 0;
+    background: linear-gradient(90deg, #1a1a1a 0%, #111 100%);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+    text-align: center;
+}
+
+.brochure-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.brochure-text h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.btn-brochure {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 35px;
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: var(--transition);
+}
+
+.btn-brochure:hover {
+    background: var(--primary-color);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* ===== Career Overview ===== */
+.career-overview {
+    padding: 100px 0;
+}
+
+.career-flex {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+.career-info {
+    flex: 1;
+}
+
+.career-info h2 {
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.career-info p {
+    color: var(--text-gray);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.career-images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    flex: 1;
+}
+
+.career-grid-img {
+    border-radius: 15px;
+    overflow: hidden;
+    height: 200px;
+    border: 1px solid var(--glass-border);
+}
+
+.career-grid-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.career-grid-img:hover img {
+    transform: scale(1.05);
+}
+
+.justify-start {
+    justify-content: flex-start !important;
+}
+
+/* ===== Benefits Section ===== */
+.benefits-section {
+    padding: 100px 0;
+    background: #121212;
+}
+
+.benefits-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.benefits-text h2 {
+    font-size: 2.8rem;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.benefits-text p {
+    color: var(--text-gray);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.benefits-list {
+    display: grid;
+    gap: 30px;
+}
+
+.benefit-item {
+    display: flex;
+    gap: 20px;
+    background: var(--bg-card);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--glass-border);
+    transition: var(--transition);
+}
+
+.benefit-item:hover {
+    border-color: var(--primary-color);
+    background: #1e1e1e;
+}
+
+/* New Benefits Layout */
+.benefits-section {
+    padding: 100px 0;
+    background: #121212;
+}
+
+.benefits-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.benefit-list-modern {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.benefit-item-modern {
+    display: flex;
+    gap: 20px;
+}
+
+.benefit-icon-box {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.05);
+    /* Light glass bg */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.benefit-item-modern h4 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.benefit-item-modern p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Benefits Image Grid */
+.benefits-images {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: 200px 200px;
+    gap: 15px;
+}
+
+.img-grid-1 {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    /* Tall image on left */
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.img-grid-2 {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.img-grid-3 {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.benefits-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.benefits-images div:hover img {
+    transform: scale(1.05);
+}
+
+@media (max-width: 992px) {
+    .benefits-grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.benefit-icon {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.benefit-info h4 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.benefit-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+/* ===== Industry Ready Section ===== */
+.industry-ready-section {
+    margin-top: 100px;
+    padding-top: 60px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.section-title-highlight {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 50px;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.ready-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.ready-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    padding: 35px 30px;
+    border-radius: 20px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.ready-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--primary-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.ready-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(43, 132, 199, 0.15);
+}
+
+.ready-card:hover::before {
+    transform: scaleX(1);
+}
+
+.ready-num {
+    display: block;
+    font-size: 3rem;
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--primary-color);
+    margin-bottom: 15px;
+    font-family: 'Segoe UI', sans-serif;
+    opacity: 0.5;
+    transition: var(--transition);
+}
+
+.ready-card:hover .ready-num {
+    opacity: 1;
+    color: var(--primary-color);
+    -webkit-text-stroke: 0px;
+}
+
+.ready-card p {
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+@media (max-width: 992px) {
+    .ready-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .ready-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== Skills Section ===== */
+.skills-section {
+    padding: 100px 0;
+    text-align: center;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.skill-card {
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.skill-circle {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 25px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.circle-bg {
+    fill: none;
+    stroke: #222;
+    stroke-width: 8;
+}
+
+.circle-progress {
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s ease-out;
+}
+
+.skill-percent {
+    position: absolute;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+/* ===== Skills Section Modern ===== */
+.skills-layout-modern {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+}
+
+.steps-skills-title {
+    color: var(--text-muted);
+}
+
+.skill-progress-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.skill-bar-item {
+    width: 100%;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary-color);
+    border-radius: 10px;
+    position: relative;
+}
+
+/* Skills Image Stack */
+.skills-images {
+    position: relative;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.skill-img-main {
+    width: 85%;
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.skill-img-overlap {
+    width: 55%;
+    height: 60%;
+    border-radius: 15px;
+    overflow: hidden;
+    position: absolute;
+    bottom: -10%;
+    right: -5%;
+    z-index: 2;
+    border: 5px solid var(--bg-dark);
+    /* Border to separate */
+    box-shadow: -10px -10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.skills-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 992px) {
+    .skills-layout-modern {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .skills-images {
+        height: 400px;
+        margin-top: 40px;
+    }
+}
+
+/* ===== Utility Classes ===== */
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.mb-25 {
+    margin-bottom: 25px;
+}
+
+.mb-50 {
+    margin-bottom: 50px;
+}
+
+.mt-80 {
+    margin-top: 80px;
+}
+
+.p-80-0-20 {
+    padding: 80px 0 20px;
+}
+
+.p-15-40 {
+    padding: 15px 40px !important;
+}
+
+.no-border-top {
+    border-top: none !important;
+}
+
+.pt-80 {
+    padding-top: 80px;
+}
+
+.mt-0 {
+    margin-top: 0 !important;
+}
+
+.text-muted-custom {
+    color: var(--text-muted);
+}
+
+.mb-40 {
+    margin-bottom: 40px !important;
+}
+
+.w-99 {
+    width: 99%;
+}
+
+.w-97 {
+    width: 97%;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.d-inline-block {
+    display: inline-block;
+}
+
+.hero-btn-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.btn-primary-filled {
+    background: var(--primary-color) !important;
+    color: #fff !important;
+}
+
+.section-bold-title {
+    font-size: 2.8rem;
+    margin-bottom: 25px;
+    font-weight: 800;
+}
+
+.section-desc-para {
+    color: var(--text-muted);
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 1.15rem;
+    line-height: 1.8;
+}
+
+.bootcamp-placeholder {
+    background: #252525;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bootcamp-icon {
+    font-size: 5rem;
+    color: var(--primary-color);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+    .benefits-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+}

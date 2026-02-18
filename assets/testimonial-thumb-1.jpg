@@ -1,0 +1,6 @@
+<svg width="400" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="200" fill="#1a1a1a"/>
+  <circle cx="200" cy="100" r="40" fill="#ff6b35" opacity="0.3"/>
+  <polygon points="185,85 185,115 215,100" fill="#ffffff"/>
+  <text x="200" y="165" text-anchor="middle" font-family="Arial" font-size="14" fill="#b0b0b0">Video Testimonial</text>
+</svg>
